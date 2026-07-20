@@ -1,0 +1,55 @@
+# Shrunk config for fast headless smoke-runs (python main.py --config config_fast.yaml demo --auto).
+# Same structure as config.yaml, tiny durations/trial counts.
+app:
+  title: "NeuroGaze — Attention Screening (fast)"
+  window_width: 1280
+  window_height: 800
+  fps: 60
+
+webcam:
+  camera_id: 0
+  width: 640
+  height: 480
+
+gaze:
+  smoothing: 0.6
+  min_confidence: 0.5
+  calibration_points: 9
+  calibration_dwell_ms: 200
+  warmup_ms: 50
+
+tasks:
+  fixation:
+    n_blocks: 1
+    block_duration_s: 1.0
+  prosaccade:
+    n_trials: 3
+    target_eccentricity_deg: 10
+    response_window_ms: 300
+  antisaccade:
+    n_trials: 3
+    gap_duration_ms: 100
+  pursuit:
+    duration_s: 2.0
+    trajectory: "circular"
+  distractor:
+    n_trials: 2
+    n_distractors: 5
+    display_duration_ms: 300
+
+model:
+  type: "ensemble"
+
+risk:
+  low: 30
+  moderate: 55
+  high: 70
+
+normative:
+  fixation_drift_rms: {mean: 0.015, std: 0.008}
+  inhibitory_error_rate: {mean: 0.12, std: 0.08}
+  saccade_latency_cv: {mean: 0.22, std: 0.07}
+  tracking_error_rms: {mean: 0.04, std: 0.02}
+  gaze_dispersion: {mean: 0.18, std: 0.06}
+  rtv_score: {mean: 0.25, std: 0.10}
+  distractor_ratio: {mean: 0.25, std: 0.10}
