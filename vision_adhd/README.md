@@ -1,4 +1,4 @@
-# NeuroGaze
+# Vision_ADHD
 
 Webcam-based **attention / ADHD screening**. A five-task eye-tracking session extracts
 seven attention biomarkers and combines them into a single screening score with an ML
